@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - '3000:3000'
+    environment:
+      PORT: 3000
+      MAX_CONCURRENT_CHECKS_PER_JOB: 5
+      URL_CHECK_MIN_DELAY_MS: 0
+      URL_CHECK_MAX_DELAY_MS: 10000
+      URL_CHECK_TIMEOUT_MS: 10000
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - '8080:80'
+    depends_on:
+      - backend
+    restart: unless-stopped
